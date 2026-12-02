@@ -29,8 +29,8 @@ def run_jigsaw_eda(save_dir: str = None) -> Dict:
 
     print("=== [1/5] Loading Data & Running ML-T2 Validations ===")
     df_train_full = load_train_data()
-    df_test_valid = load_test_data(drop_unscored=True)
-    df_test_all = load_test_data(drop_unscored=False)
+    df_test_valid = load_test_data()
+    df_test_all = load_test_data()
     df_train, df_val = get_train_val_split()
 
     # ML-T2-02: Validation checks
@@ -214,4 +214,5 @@ def run_jigsaw_eda(save_dir: str = None) -> Dict:
         json.dump(eda_summary, f, indent=2, ensure_ascii=False)
 
     print(f"Jigsaw EDA successfully completed! Figures & summary saved to {save_dir}")
+
     return eda_summary

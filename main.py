@@ -6,6 +6,7 @@ secara berurutan (tanpa EDA).
 from src.config import set_seed
 from src.download_data import download_file_stream
 from src.data_loader import get_train_val_split
+from src.eda import run_jigsaw_eda
 from src.run_experiments import run_all_hyperparameter_experiments
 from src.evaluate_test import run_test_evaluation
 from src.error_analysis import run_error_analysis
@@ -20,6 +21,9 @@ def main():
     print("\n=== 1. MEMERIKSA & MENGUNDUH DATASET ===")
     for filename in ["train.csv", "test.csv", "test_labels.csv"]:
         download_file_stream(filename)
+
+    # Kelupaan EDA, biar ada aja
+    eda = run_jigsaw_eda()
 
     # 3. Siapkan split train dan validation
     print("\n=== 2. MEMUAT & MEMBAGI DATASET (TRAIN / VAL) ===")
