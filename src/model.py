@@ -15,7 +15,7 @@ from typing import Dict, Any, Tuple
 
 from .config import LIGHT_MODEL_NAME, NUM_LABELS, LABEL_COLS
 
-def create_model(model_name: str = LIGHT_MODEL_NAME, num_labels: int = NUM_LABELS):
+def create_model(model_name: str = LIGHT_MODEL_NAME, num_labels: int = NUM_LABELS, full_fine_tune: bool = True):
     """
     Inisialisasi arsitektur Pretrained Transformer untuk Multi-label Classification.
     """
@@ -33,6 +33,12 @@ def create_model(model_name: str = LIGHT_MODEL_NAME, num_labels: int = NUM_LABEL
         model_name,
         config=config
     )
+    
+    if not full_fine_tune:
+        for name, param in model.named_parameters():
+            if "classifier" not in name:
+                param.requires_grad = False
+
     return model
 
 def compute_sigmoid_probabilities(logits):

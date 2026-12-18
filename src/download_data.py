@@ -3,7 +3,7 @@ import requests
 import pandas as pd
 import json
 
-from .config import BASE_DIR
+from .config import BASE_DIR, DATA_DIR
 
 BASE_URL = "https://huggingface.co/datasets/thesofakillers/jigsaw-toxic-comment-classification-challenge/resolve/main"
 
@@ -13,8 +13,6 @@ FILES = [
     "test_labels.csv",
     "sample_submission.csv"
 ]
-
-DATA_DIR = BASE_DIR
 
 def inspect_and_summarize():
     print("\n=== Inspecting and Verifying Downloaded Jigsaw Data ===")

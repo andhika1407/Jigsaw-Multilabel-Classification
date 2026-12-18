@@ -22,6 +22,7 @@ DATA_DIR = os.path.join(BASE_DIR, "data")
 EXPERIMENTS_DIR = os.path.join(BASE_DIR, "experiments")
 REPORTS_DIR = os.path.join(BASE_DIR, "reports")
 NOTEBOOKS_DIR = os.path.join(BASE_DIR, "notebooks")
+HF_REPO_ID = "BonBon1407/distilroberta-jigsaw-dataset-lr-5e05"
 
 # Label Definitions (6 Dimensions)
 LABEL_COLS = [

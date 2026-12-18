@@ -9,7 +9,7 @@ import numpy as np
 
 # Menambahkan root project ke sys.path
 sys.path.append(os.path.abspath(".."))
-from src.config import LABEL_COLS, EXPERIMENTS_DIR
+from src.config import LABEL_COLS, EXPERIMENTS_DIR, HF_REPO_ID
 from src.inference import ToxicityPredictor, load_trained_predictor
 
 st.set_page_config(
@@ -25,11 +25,11 @@ Model mengestimasi probabilitas independen pada 6 dimensi toksisitas menggunakan
 """)
 
 @st.cache_resource
-def get_cached_predictor():
+def get_cached_predictor(HF_REPO_ID):
     exp_dir = os.path.join(os.path.abspath(".."), "experiments")
-    return load_trained_predictor(checkpoint_dir=exp_dir)
+    return load_trained_predictor(HF_REPO_ID)
 
-base_predictor = get_cached_predictor()
+base_predictor = get_cached_predictor(HF_REPO_ID)
 is_live_model = base_predictor.model is not None
 
 # Sidebar settings

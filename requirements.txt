@@ -1,8 +1,10 @@
 # Deep Learning & Transformers
 torch>=2.0.0
+safetensors>=0.8.0
 transformers>=4.30.0
 accelerate>=0.20.0
 datasets>=2.14.0
+huggingface-hub>=2.8.0
 
 # Multi-label Stratification & ML
 scikit-learn>=1.2.0

@@ -23,7 +23,7 @@ def main():
         download_file_stream(filename)
 
     # Kelupaan EDA, biar ada aja
-    eda = run_jigsaw_eda()
+    # eda = run_jigsaw_eda()
 
     # 3. Siapkan split train dan validation
     print("\n=== 2. MEMUAT & MEMBAGI DATASET (TRAIN / VAL) ===")
@@ -34,16 +34,19 @@ def main():
     print("\n=== 3. MENJALANKAN EKSPERIMEN HYPERPARAMETER ===")
     run_all_hyperparameter_experiments()
 
-    # 5. Evaluasi final pada test set menggunakan konfigurasi terbaik
-    print("\n=== 4. EVALUASI FINAL TEST SET ===")
+    # 5. Simpan versi safetensor dari model untuk deployment
+    
+
+    # 6. Evaluasi final pada test set menggunakan konfigurasi terbaik
+    print("\n=== 5. EVALUASI FINAL TEST SET ===")
     run_test_evaluation()
 
-    # 6. Analisis kesalahan pada hasil prediksi test set
-    print("\n=== 5. ANALISIS KESALAHAN (ERROR ANALYSIS) ===")
+    # 7. Analisis kesalahan pada hasil prediksi test set
+    print("\n=== 6. ANALISIS KESALAHAN (ERROR ANALYSIS) ===")
     run_error_analysis()
 
-    # 7. Uji coba inference dengan model terbaik yang sudah disimpan
-    print("\n=== 6. UJI COBA INFERENCE ===")
+    # 8. Uji coba inference dengan model terbaik yang sudah disimpan
+    print("\n=== 7. UJI COBA INFERENCE ===")
     predictor = load_trained_predictor()
     sample_text = "Thank you for your helpful explanation and patience!"
     result = predictor.predict_one(sample_text)

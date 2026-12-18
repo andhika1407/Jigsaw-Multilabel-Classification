@@ -13,7 +13,7 @@ import matplotlib.pyplot as plt
 from typing import Dict, List, Any, Tuple
 from transformers import AutoTokenizer
 
-from .config import SEED, LABEL_COLS, DATA_DIR, LIGHT_MODEL_NAME, EXPERIMENTS_DIR, REPORTS_DIR, set_seed
+from .config import SEED, LABEL_COLS, DATA_DIR, LIGHT_MODEL_NAME, EXPERIMENTS_DIR, REPORTS_DIR, set_seed, EPOCHS
 
 from .data_loader import get_train_val_split
 from .model import create_model
@@ -95,7 +95,8 @@ def train_one_experiment(
     lr: float = 3e-5,
     epochs: int = 2,
     batch_size: int = 16,
-    use_pos_weight: bool = False
+    use_pos_weight: bool = False,
+    full_fine_tune: bool = True,
 ) -> Dict[str, Any]:
     """
     Menjalankan 1 eksperimen fine-tuning terkontrol dan mencatat learning curve.
@@ -111,9 +112,14 @@ def train_one_experiment(
 
     # Inisialisasi model dan device
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    model = create_model(model_name=LIGHT_MODEL_NAME)
+    model = create_model(model_name=LIGHT_MODEL_NAME, full_fine_tune=full_fine_tune)
     model.to(device)
+
+    head_params = [p for n, p in model.named_parameters() if "classifier" in n]
     optimizer = AdamW(model.parameters(), lr=lr, weight_decay=0.01)
+
+    if not full_fine_tune:
+        optimizer = AdamW(head_params, lr=lr, weight_decay=0.01)
 
     # Class weighting pos_weight
     if use_pos_weight:
@@ -284,7 +290,7 @@ def run_all_hyperparameter_experiments():
             tokenizer=tokenizer,
             max_len=cfg["max_len"],
             lr=cfg["lr"],
-            epochs=2,
+            epochs=EPOCHS,
             batch_size=16,
             use_pos_weight=cfg["pos_weight"]
         )
